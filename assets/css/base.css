@@ -47,3 +47,12 @@ body.currency {
     overflow-x: hidden;
     overflow-y: auto;
 }
+
+/* ── Temperature page: taller layout scrolls instead of being clipped ── */
+body.temperature {
+    height: auto;
+    min-height: 100vh;
+    padding: 16px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}

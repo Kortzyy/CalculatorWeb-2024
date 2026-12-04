@@ -6,6 +6,7 @@ A multi-mode calculator web app built with plain HTML, CSS, and JavaScript. No f
 
 - **Standard** calculator with full arithmetic and percentage support
 - **Currency** converter with the latest reference rates from the free [Frankfurter API](https://www.frankfurter.dev/) (no API key needed; needs an internet connection)
+- **Temperature** converter between Celsius, Fahrenheit and Kelvin, with the formula and the value in every unit (works offline)
 - **History panel** — tracks recent calculations per session
 - **Side navigation** — switch between calculator modes
 - **Keyboard support** — type numbers and operators directly
@@ -34,7 +35,8 @@ calculator/
 │       ├── menu.js         # Burger toggle + outside-click close
 │       ├── history.js      # History panel state and rendering
 │       ├── calculator.js   # Core calculator logic + keyboard support
-│       └── currency.js     # Currency converter: Frankfurter API, caching, searchable pickers
+│       ├── currency.js     # Currency converter: Frankfurter API, caching, searchable pickers
+│       └── temperature.js  # Temperature converter: °C / °F / K, absolute-zero check
 ```
 
 ## Getting Started
@@ -49,7 +51,7 @@ No build tools required. Just open `index.html` in your browser, or use the **VS
 | Scientific | ✅ Done |
 | Programmer | ✅ Done |
 | Currency | ✅ Done |
-| Temperature | 🔧 In progress |
+| Temperature | ✅ Done |
 | BMI | 🔧 In progress |
 | Speed | 🔧 In progress |
 | Time | 🔧 In progress |
