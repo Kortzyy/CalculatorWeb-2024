@@ -3,9 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calculator — Time</title>
+
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/calculator.css">
 </head>
-<body>
-    
+
+<body class="time">
+
+<div class="wrapper">
+
+    <nav class="side-menu" id="menu" aria-label="Calculator modes">
+        <div class="menu-grid">
+            <a href="../index.html"    class="menu-item"><div class="icon">⌨</div><span>Standard</span></a>
+            <a href="scientific.html"  class="menu-item"><div class="icon">∑</div><span>Scientific</span></a>
+            <a href="programmer.html"  class="menu-item"><div class="icon">&lt;/&gt;</div><span>Programmer</span></a>
+            <a href="currency.html"    class="menu-item"><div class="icon">Ⓒ</div><span>Currency</span></a>
+            <a href="temperature.html" class="menu-item"><div class="icon">℃</div><span>Temperature</span></a>
+            <a href="bmi.html"         class="menu-item"><div class="icon">⚖</div><span>BMI</span></a>
+            <a href="speed.html"       class="menu-item"><div class="icon">➤</div><span>Speed</span></a>
+            <a href="time.html"        class="menu-item"><div class="icon">⏱</div><span>Time</span></a>
+        </div>
+    </nav>
+
+    <main class="calculator" aria-label="Time converter">
+
+        <div class="burger" onclick="toggleMenu()">
+            <div></div><div></div><div></div>
+        </div>
+
+        <!-- 1. Title + converted value -->
+        <section class="display">
+            <div class="top-bar">
+                <h1 class="uc-title">Time Converter</h1>
+                <div class="history-toggle" onclick="toggleHistory()">History</div>
+            </div>
+            <p class="uc-intro">Convert durations between microseconds, seconds, minutes, hours, days, weeks, months and years.</p>
+            <div class="operation" id="operation"></div>
+            <div class="result" id="result" aria-live="polite">—</div>
+        </section>
+
+        <!-- 2. Value + unit pair -->
+        <section class="uc-form" aria-label="Conversion inputs">
+            <label class="uc-label" for="valueInput">Duration</label>
+            <input class="uc-input" id="valueInput" type="text" inputmode="decimal" autocomplete="off"
+                   spellcheck="false" maxlength="24" value="90" aria-describedby="valueMsg">
+            <p class="uc-msg" id="valueMsg" aria-live="polite"></p>
+
+            <div class="uc-pair">
+                <div class="uc-field">
+                    <label class="uc-label" for="fromUnit">From</label>
+                    <div class="uc-picker">
+                        <select class="uc-select" id="fromUnit"></select>
+                        <span class="uc-box" aria-hidden="true"><span class="uc-symbol"></span><span class="uc-name"></span></span>
+                    </div>
+                </div>
+
+                <button type="button" class="uc-swap" id="swapBtn" aria-label="Swap From and To units" title="Swap units">⇄</button>
+
+                <div class="uc-field">
+                    <label class="uc-label" for="toUnit">To</label>
+                    <div class="uc-picker">
+                        <select class="uc-select" id="toUnit"></select>
+                        <span class="uc-box" aria-hidden="true"><span class="uc-symbol"></span><span class="uc-name"></span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Formula + the value in every unit (unit rows are added by converter.js) -->
+        <dl class="uc-info" id="unitTable" aria-label="Conversion details">
+            <div><dt>Formula</dt><dd id="formulaText">—</dd></div>
+        </dl>
+        <p class="uc-note">Months and years are calendar averages: 1 year is 365.2425 days (the Gregorian calendar, with its leap years) and 1 month is a twelfth of that, 30.436875 days.</p>
+
+    </main>
+
+    <aside class="history-panel" id="historyPanel" aria-label="Conversion history">
+        <h3>History</h3>
+        <ul id="historyList" aria-live="polite"></ul>
+        <button id="clearHistoryBtn">Clear History</button>
+    </aside>
+
+</div>
+
+<script src="../assets/js/menu.js"></script>
+<script src="../assets/js/history.js"></script>
+<script src="../assets/js/converter.js"></script>
+<script src="../assets/js/time.js"></script>
+
 </body>
 </html>

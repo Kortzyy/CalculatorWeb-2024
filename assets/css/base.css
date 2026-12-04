@@ -56,3 +56,14 @@ body.temperature {
     overflow-x: hidden;
     overflow-y: auto;
 }
+
+/* ── BMI, Speed and Time pages: taller layout scrolls instead of being clipped ── */
+body.bmi,
+body.speed,
+body.time {
+    height: auto;
+    min-height: 100vh;
+    padding: 16px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}

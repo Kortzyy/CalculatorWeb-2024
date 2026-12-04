@@ -379,3 +379,195 @@ button:active {
 .tc-tag     { background: #2a2a2a; color: var(--text); }
 
 .temperature .result.is-pending { color: var(--muted); }
+
+/* =============================================
+   BMI mode — LAYOUT  (page: <body class="bmi">)
+   ============================================= */
+
+.bmi .calculator { width: min(420px, calc(100vw - 16px)); }
+.bmi [hidden]    { display: none !important; }
+
+/* 1. Title + BMI + category */
+.bmi .top-bar { gap: 12px; }
+.bm-title { margin: 0; padding-left: 38px; font-size: 1.17rem; }
+.bm-intro { margin: 10px 0 12px; font-size: 0.85rem; line-height: 1.4; }
+.bmi .display { margin-bottom: 14px; }
+.bmi .result  { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; min-height: 2.64rem; }
+.bm-category  { min-height: 1.35em; text-align: right; font-size: 0.95rem; line-height: 1.35; }
+
+/* 2. Unit system buttons, then height + weight boxes */
+.bm-form  { display: grid; gap: 6px; margin-bottom: 10px; }
+.bm-label { font-size: 0.78rem; letter-spacing: 0.04em; }
+.bm-msg   { min-height: 1.1em; margin: 0; font-size: 0.78rem; }
+
+.bm-units  { min-width: 0; margin: 0 0 8px; padding: 0; border: 0; }
+.bm-units legend { float: left; width: 100%; padding: 0; margin-bottom: 6px; }
+.bm-options { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bm-unit    { position: relative; min-width: 0; cursor: pointer; user-select: none; }
+.bm-unit input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.bm-box     { height: 52px; padding: 6px 8px; display: grid; align-content: center; justify-items: center; border-radius: 10px; }
+.bm-system  { font-size: 1rem; }
+.bm-name    { max-width: 100%; font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* A box with its unit inside, on the right */
+.bm-split  { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bm-field  { position: relative; min-width: 0; }
+.bm-input  { width: 100%; height: 46px; padding: 0 44px 0 12px; border-radius: 10px; font-size: 1.1rem; }
+.bm-suffix { position: absolute; top: 0; right: 14px; height: 46px; display: flex; align-items: center; font-size: 0.9rem; pointer-events: none; }
+
+/* 3. Scale bar: segment widths match the BMI ranges between 15 and 40 */
+.bm-scale  { margin: 0 0 14px; }
+.bm-bar    { position: relative; padding: 5px 0; }
+.bm-track  { display: grid; grid-template-columns: 3.5fr 6.5fr 5fr 10fr; height: 10px; border-radius: 5px; overflow: hidden; }
+.bm-seg + .bm-seg { border-left: 2px solid var(--calc-bg); }
+.bm-marker { position: absolute; top: 0; width: 8px; height: 20px; margin-left: -4px; border-radius: 4px; transition: left 0.2s ease; }
+.bm-ticks  { position: relative; height: 1.1em; margin-top: 4px; font-size: 0.7rem; }
+.bm-ticks span { position: absolute; transform: translateX(-50%); }
+
+/* 4. Formula, categories, healthy weight range */
+.bm-info     { display: grid; gap: 6px; margin: 0 0 8px; padding: 12px 14px; border-radius: 12px; font-size: 0.85rem; }
+.bm-info div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.bm-info div:first-child { padding-bottom: 8px; margin-bottom: 2px; }
+.bm-info .bm-range { grid-template-columns: minmax(0, 1fr) auto; padding-top: 8px; margin-top: 2px; }
+.bm-info .bm-range dd { white-space: nowrap; }
+.bm-info dt  { display: flex; align-items: center; }
+.bm-info dd  { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.bm-dot      { flex: none; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; }
+.bm-tag      { margin-left: 6px; padding: 1px 6px; border-radius: 6px; font-size: 0.68rem; white-space: nowrap; }
+.bm-tag:empty { display: none; }
+.bm-note     { margin: 0; font-size: 0.72rem; line-height: 1.4; }
+
+/* Phones: smaller title so it fits beside History */
+@media (max-width: 400px) {
+    .bm-title { font-size: 1rem; }
+}
+
+/* =============================================
+   BMI mode — VISUAL
+   ============================================= */
+
+.bmi { --bm-under: #7eb8f7; --bm-healthy: var(--accent); --bm-over: #f5b942; --bm-obese: #ff5c5c; }
+
+.bm-title, .bm-system { color: var(--text); font-weight: bold; }
+.bm-intro, .bm-label, .bm-name, .bm-msg, .bm-note, .bm-suffix, .bm-ticks, .bm-info dt { color: var(--muted); }
+.bm-label { font-weight: bold; }
+
+.bm-input       { border: 2px solid transparent; background: #1e1e1e; color: var(--text); outline: none; }
+.bm-input::placeholder { color: #5a5a5a; }
+.bm-input:focus { border-color: var(--accent); background: #1a2e25; }
+.bm-input[aria-invalid="true"] { border-color: #ff5c5c; }
+.bm-msg.is-error { color: #ff5c5c; }
+
+.bm-box { border: 2px solid transparent; background: #1e1e1e; transition: background 0.15s ease, transform 0.1s ease; }
+.bm-unit:hover .bm-box  { background: #2a2a2a; }
+.bm-unit:active .bm-box { transform: scale(0.95); }
+.bm-unit input:checked + .bm-box { border-color: var(--accent); background: #1a2e25; }
+.bm-unit input:checked + .bm-box .bm-system { color: var(--accent); }
+.bm-unit input:focus-visible + .bm-box { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.bmi .result.is-pending { color: var(--muted); }
+.bm-category { color: var(--muted); }
+.bm-category[data-cat] { font-weight: bold; }
+
+.bm-marker { background: var(--text); box-shadow: 0 0 0 2px var(--calc-bg); }
+
+.bm-info    { background: #1a1a1a; }
+.bm-info dd { color: var(--text); }
+.bm-info div:first-child { border-bottom: 1px solid #2a2a2a; }
+.bm-info .bm-range       { border-top: 1px solid #2a2a2a; }
+.bm-info .is-current dt  { color: var(--text); }
+.bm-tag     { background: #2a2a2a; color: var(--text); }
+
+/* Category colours: scale segments, list dots, the current row and the category text */
+.bmi [data-cat="under"]   { --bm-color: var(--bm-under); }
+.bmi [data-cat="healthy"] { --bm-color: var(--bm-healthy); }
+.bmi [data-cat="over"]    { --bm-color: var(--bm-over); }
+.bmi [data-cat="obese"]   { --bm-color: var(--bm-obese); }
+.bm-seg, .bm-dot { background: var(--bm-color); }
+.bm-seg { opacity: 0.85; }
+.bm-category[data-cat], .bm-info .is-current dd { color: var(--bm-color); }
+
+/* =============================================
+   Speed + Time modes — LAYOUT  (pages: <body class="speed">, <body class="time">)
+   Both pages are unit converters built by converter.js.
+   ============================================= */
+
+.speed .calculator, .time .calculator { width: min(420px, calc(100vw - 16px)); }
+
+/* 1. Title + converted value */
+.speed .top-bar, .time .top-bar { gap: 12px; }
+.uc-title { margin: 0; padding-left: 38px; font-size: 1.17rem; }
+.uc-intro { margin: 10px 0 12px; font-size: 0.85rem; line-height: 1.4; }
+.speed .display, .time .display { margin-bottom: 14px; }
+.speed .result,  .time .result  { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; min-height: 2.64rem; }
+
+/* 2. Value box, then [From | swap | To] */
+.uc-form  { display: grid; gap: 6px; margin-bottom: 14px; }
+.uc-label { font-size: 0.78rem; letter-spacing: 0.04em; }
+.uc-input { width: 100%; height: 46px; padding: 0 12px; border-radius: 10px; font-size: 1.1rem; }
+.uc-msg   { min-height: 1.1em; margin: 0; font-size: 0.78rem; }
+
+.uc-pair  { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: end; gap: 8px; }
+.uc-field { display: grid; gap: 6px; min-width: 0; }
+.uc-swap  { width: 44px; height: 44px; padding: 0; margin-bottom: 6px; border-radius: 50%; font-size: 1.2rem; }
+
+/* Unit picker: a native <select> lies invisibly over the box that shows the unit */
+.uc-picker { position: relative; min-width: 0; }
+.uc-select { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+.uc-box    { height: 56px; padding: 6px 12px; display: grid; align-content: center; border-radius: 10px; }
+.uc-symbol { font-size: 1.1rem; }
+.uc-name   { font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 3. Formula + every unit */
+.uc-info     { display: grid; gap: 6px; margin: 0 0 8px; padding: 12px 14px; border-radius: 12px; font-size: 0.85rem; }
+.uc-info div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.uc-info div:first-child { padding-bottom: 8px; margin-bottom: 2px; }
+.uc-info dd  { margin: 0; text-align: right; overflow-wrap: anywhere; }
+/* Unit rows: the value keeps to one line and the unit name wraps instead */
+.uc-info [data-unit]    { grid-template-columns: minmax(0, 1fr) auto; }
+.uc-info [data-unit] dt { overflow-wrap: anywhere; }
+.uc-info [data-unit] dd { white-space: nowrap; }
+.uc-tag      { margin-left: 6px; padding: 1px 6px; border-radius: 6px; font-size: 0.68rem; white-space: nowrap; }
+.uc-tag:empty { display: none; }
+.uc-note     { margin: 0; font-size: 0.72rem; line-height: 1.4; }
+
+/* Phones: smaller title so it fits beside History; narrowest phones: stack From / swap / To */
+@media (max-width: 400px) {
+    .uc-title { font-size: 1rem; }
+}
+@media (max-width: 359px) {
+    .uc-pair { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+    .uc-swap { justify-self: center; margin: 0; transform: rotate(90deg); }
+    .uc-swap:active { transform: rotate(90deg) scale(0.95); }
+}
+
+/* =============================================
+   Speed + Time modes — VISUAL
+   ============================================= */
+
+.uc-title, .uc-symbol { color: var(--text); font-weight: bold; }
+.uc-intro, .uc-label, .uc-name, .uc-msg, .uc-note, .uc-info dt { color: var(--muted); }
+.uc-label { font-weight: bold; }
+
+.uc-input       { border: 2px solid transparent; background: #1e1e1e; color: var(--text); outline: none; }
+.uc-input:focus { border-color: var(--accent); background: #1a2e25; }
+.uc-input[aria-invalid="true"] { border-color: #ff5c5c; }
+.uc-msg.is-error { color: #ff5c5c; }
+
+.uc-select { color-scheme: dark; }
+.uc-box    { border: 2px solid transparent; background: #1e1e1e; transition: background 0.15s ease; }
+.uc-picker:hover .uc-box      { background: #2a2a2a; }
+.uc-select:focus + .uc-box    { border-color: var(--accent); background: #1a2e25; }
+.uc-select:focus + .uc-box .uc-symbol { color: var(--accent); }
+
+.uc-swap       { background: #1e1e1e; color: var(--accent); font-weight: bold; }
+.uc-swap:hover { background: #2a2a2a; }
+.speed button:focus-visible, .time button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.uc-info    { background: #1a1a1a; }
+.uc-info dd { color: var(--text); }
+.uc-info div:first-child { border-bottom: 1px solid #2a2a2a; }
+.uc-info .is-target dd { color: var(--accent); }
+.uc-tag     { background: #2a2a2a; color: var(--text); }
+
+.speed .result.is-pending, .time .result.is-pending { color: var(--muted); }

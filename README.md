@@ -7,6 +7,9 @@ A multi-mode calculator web app built with plain HTML, CSS, and JavaScript. No f
 - **Standard** calculator with full arithmetic and percentage support
 - **Currency** converter with the latest reference rates from the free [Frankfurter API](https://www.frankfurter.dev/) (no API key needed; needs an internet connection)
 - **Temperature** converter between Celsius, Fahrenheit and Kelvin, with the formula and the value in every unit (works offline)
+- **BMI** calculator in metric or US units, with the WHO adult category, a color scale and the healthy weight range for your height
+- **Speed** converter between m/s, km/h, mph, ft/s, knots and Mach, with the formula and the value in every unit
+- **Time** converter from microseconds to years, with the formula and the value in every unit
 - **History panel** — tracks recent calculations per session
 - **Side navigation** — switch between calculator modes
 - **Keyboard support** — type numbers and operators directly
@@ -36,7 +39,11 @@ calculator/
 │       ├── history.js      # History panel state and rendering
 │       ├── calculator.js   # Core calculator logic + keyboard support
 │       ├── currency.js     # Currency converter: Frankfurter API, caching, searchable pickers
-│       └── temperature.js  # Temperature converter: °C / °F / K, absolute-zero check
+│       ├── temperature.js  # Temperature converter: °C / °F / K, absolute-zero check
+│       ├── bmi.js          # BMI calculator: metric / US units, WHO categories, healthy weight range
+│       ├── converter.js    # Shared unit converter used by the Speed and Time pages
+│       ├── speed.js        # Speed units (m/s, km/h, mph, ft/s, knots, Mach)
+│       └── time.js         # Time units (microseconds to years)
 ```
 
 ## Getting Started
@@ -52,9 +59,9 @@ No build tools required. Just open `index.html` in your browser, or use the **VS
 | Programmer | ✅ Done |
 | Currency | ✅ Done |
 | Temperature | ✅ Done |
-| BMI | 🔧 In progress |
-| Speed | 🔧 In progress |
-| Time | 🔧 In progress |
+| BMI | ✅ Done |
+| Speed | ✅ Done |
+| Time | ✅ Done |
 
 ## Tech Stack
 
