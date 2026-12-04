@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0A0A0C">
+    <meta name="theme-color" content="#0A0C10">
     <title>Calculator — Speed</title>
 
     <link rel="stylesheet" href="../assets/css/base.css">
@@ -39,6 +39,8 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
 </svg>
 
 <a class="skip-link" href="#main">Skip to the calculator</a>
@@ -82,8 +84,6 @@
 
         <main class="calculator calc-form" id="main" tabindex="-1" aria-label="Speed converter">
 
-        <p class="card-intro">Convert speeds between meters per second, kilometers per hour, miles per hour, feet per second, knots and Mach.</p>
-
         <!-- 1. Converted value -->
         <section class="display" aria-label="Result">
             <div class="operation" id="operation"></div>
@@ -111,7 +111,7 @@
                     </div>
                 </div>
 
-                <button type="button" class="icon-btn btn-outline swap-btn" id="swapBtn" aria-label="Swap From and To units" title="Swap units"><svg class="icon" aria-hidden="true"><use href="#i-swap-h"/></svg></button>
+                <button type="button" class="icon-btn btn-light swap-btn" id="swapBtn" aria-label="Swap From and To units" title="Swap units"><svg class="icon" aria-hidden="true"><use href="#i-swap-h"/></svg></button>
 
                 <div class="uc-field">
                     <label class="field-label" for="toUnit">To</label>
@@ -123,11 +123,10 @@
             </div>
         </section>
 
-        <!-- 3. Formula + the value in every unit (unit rows are added by converter.js) -->
-        <dl class="info-list uc-info" id="unitTable" aria-label="Conversion details">
-            <div><dt>Formula</dt><dd id="formulaText">—</dd></div>
-        </dl>
-        <p class="card-note">1 knot is 1 nautical mile (1,852&nbsp;m) per hour. Mach&nbsp;1 is taken as 340.29&nbsp;m/s, the speed of sound at sea level at 15&nbsp;°C; it is lower in colder air and at altitude.</p>
+        <!-- Everything else (every unit, notes, sources) is one tap away, so the card fits one screen -->
+        <div class="card-actions">
+            <button type="button" class="btn card-action" id="detailsBtn" aria-haspopup="dialog" aria-controls="detailsPanel" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>All units</span></button>
+        </div>
 
         </main>
 
@@ -147,10 +146,28 @@
             <p class="history-empty-text">Your conversions will show up here. Select one to copy its result.</p>
         </div>
         <div class="panel-foot">
-            <button type="button" class="btn btn-outline btn-danger" id="clearHistoryBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Clear History</span></button>
+            <button type="button" class="btn btn-danger" id="clearHistoryBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Clear History</span></button>
         </div>
         <p class="sr-only" id="historyStatus" role="status"></p>
     </aside>
+
+    <!-- Details: a bottom sheet on phones, a dialog on larger screens (menu.js) -->
+    <section class="details-panel" id="detailsPanel" role="dialog" aria-modal="true" aria-labelledby="detailsTitle" tabindex="-1">
+        <div class="panel-head">
+            <span class="sheet-handle" aria-hidden="true"></span>
+            <h2 class="panel-title" id="detailsTitle">All units</h2>
+            <button type="button" class="icon-btn" id="detailsClose" aria-label="Close all units"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="details-body">
+            <p class="card-intro">Convert speeds between meters per second, kilometers per hour, miles per hour, feet per second, knots and Mach.</p>
+
+            <!-- Formula + the value in every unit (unit rows are added by converter.js) -->
+            <dl class="info-list uc-info" id="unitTable" aria-label="Conversion details">
+                <div><dt>Formula</dt><dd id="formulaText">—</dd></div>
+            </dl>
+            <p class="card-note">1 knot is 1 nautical mile (1,852&nbsp;m) per hour. Mach&nbsp;1 is taken as 340.29&nbsp;m/s, the speed of sound at sea level at 15&nbsp;°C; it is lower in colder air and at altitude.</p>
+        </div>
+    </section>
 
     <div class="scrim" id="scrim"></div>
 

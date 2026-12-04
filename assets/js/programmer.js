@@ -116,10 +116,12 @@ $(".mode-bar").addEventListener("click", (e) => {
 
     const prev = base;
     const { base: b, width: w } = btn.dataset;
+    if (!b && !w) return;   // a copy button in a readout row
     if (b) base = b;
     if (w) width = Number(w);
 
-    btn.parentElement.querySelectorAll("button").forEach((x) => {
+    // One choice per group: the readout rows pick the base, the segmented row the bit width
+    btn.closest(".mode-group").querySelectorAll(b ? "button[data-base]" : "button[data-width]").forEach((x) => {
         x.classList.toggle("active", x === btn);
         x.setAttribute("aria-pressed", String(x === btn));
     });
