@@ -4,7 +4,7 @@
 
 const operationEl = document.getElementById("operation");
 const resultEl    = document.getElementById("result");
-const degRadBtn   = document.getElementById("degRadBtn");
+const angleBtns   = document.querySelectorAll("[data-angle]");
 
 let operation  = [];
 let lastResult = null;
@@ -12,11 +12,11 @@ let isDeg      = true;
 
 const OPERATORS = ["+", "-", "*", "/", "%"];
 
-/* ── Degree / Radian Toggle ── */
-degRadBtn.addEventListener("click", () => {
-    isDeg = !isDeg;
-    degRadBtn.textContent = isDeg ? "DEG" : "RAD";
-});
+/* ── Degree / Radian switch (DEG | RAD): the pressed button is the current unit ── */
+angleBtns.forEach((btn) => btn.addEventListener("click", () => {
+    isDeg = btn.dataset.angle === "deg";
+    angleBtns.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.angle === "deg") === isDeg)));
+}));
 
 /* ── Button Event Delegation ── */
 document.querySelector(".buttons").addEventListener("click", (e) => {
@@ -40,6 +40,8 @@ document.querySelector(".buttons").addEventListener("click", (e) => {
 
 /* ── Keyboard Support ── */
 document.addEventListener("keydown", (e) => {
+    // Leave the key to an open drawer, a text field, or a focused button that uses it itself (menu.js)
+    if (!AppShell.acceptsKey(e)) return;
     if (e.key >= "0" && e.key <= "9") { addNumber(e.key);   updateDisplay(); return; }
     if (e.key === ".")                 { addNumber(".");      updateDisplay(); return; }
     if (["+", "-", "*", "/"].includes(e.key)) { addOperator(e.key); updateDisplay(); return; }
@@ -157,8 +159,9 @@ function updateDisplay() {
     // Show ** as ^ for readability
     operationEl.textContent = operation.join("").replace(/\*\*/g, "^");
 
+    // Step the result down a size when it is long (the sizes are in calculator.css)
     const len = resultEl.textContent.length;
-    resultEl.style.fontSize = len > 12 ? "1.4rem" : len > 9 ? "1.8rem" : "2.2rem";
+    resultEl.dataset.size = len > 18 ? "s" : len > 13 ? "m" : len > 10 ? "l" : "xl";
 }
 
 /* ── Calculate ── */

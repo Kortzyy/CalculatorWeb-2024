@@ -272,13 +272,5 @@ for (const input of boxes) {
 
 $("#unitSystem").addEventListener("change", (e) => switchSystem(e.target.value));
 
-/* Small screens: history is an overlay, so close it when tapping outside */
-document.addEventListener("click", (e) => {
-    if (!matchMedia("(max-width: 1100px)").matches) return;
-    if (!historyPanel.contains(e.target) && !e.target.closest(".history-toggle")) {
-        historyPanel.classList.remove("active");
-    }
-});
-
 /* ── Start ── */
 render();
