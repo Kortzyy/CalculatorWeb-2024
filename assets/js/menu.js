@@ -1,9 +1,11 @@
 /* =============================================
    menu.js — App shell: side menu and the drawer behaviour
-   shared with History (history.js registers itself here).
+   shared with History (history.js registers itself here)
+   and the converters' Details sheet.
 
    Below 1024px the side menu is a drawer; from 1024px it is
-   always shown. A drawer that is open:
+   always shown. Details is always a sheet or dialog. A drawer
+   that is open:
      · moves focus inside and keeps Tab there,
      · closes with Esc, the scrim or its close button,
      · gives focus back to the button that opened it,
@@ -157,7 +159,7 @@ const AppShell = (() => {
         const target = e.target instanceof Element ? e.target : null;
         if (!target) return true;
         if (target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return false;
-        if (target.closest(".sidebar, .history-panel")) return false;
+        if (target.closest(".sidebar, .history-panel, .details-panel")) return false;
         if ((e.key === "Enter" || e.key === " ") && target.closest('button, a[href], [role="button"]')) return false;
         return true;
     }
@@ -182,3 +184,18 @@ document.getElementById("menuClose")?.addEventListener("click", () => AppShell.c
 function toggleMenu() {
     AppShell.toggle("menu", document.getElementById("menuBtn"));
 }
+
+/* ── Details (converters): every unit, notes and sources, in a sheet or dialog ── */
+(() => {
+    const panel  = document.getElementById("detailsPanel");
+    const button = document.getElementById("detailsBtn");
+    if (!panel) return;
+    AppShell.register("details", {
+        panel,
+        button,
+        modal: () => true,
+        initialFocus: () => document.getElementById("detailsClose"),
+    });
+    button?.addEventListener("click", () => AppShell.toggle("details", button));
+    document.getElementById("detailsClose")?.addEventListener("click", () => AppShell.close("details"));
+})();

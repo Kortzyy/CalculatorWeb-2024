@@ -43,56 +43,96 @@
                    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ── Design tokens ──
-   Named by role, not by value, so a light theme only has to
-   redefine this block. Breakpoints (media queries can't read
-   custom properties): 375 · 768 · 1024 · 1280 · 1440. */
+
+/* ── Design tokens: Neo-Tactile ──
+   Frosted glass over a dark, softly lit backdrop; tactile light pills;
+   blue for active and primary, cyan for glow and focus.
+   Named by role, not by value. Breakpoints (media queries can't read
+   custom properties): 375 · 768 · 1024 · 1280 · 1440, plus "short"
+   (max-height: 520px) for phones on their side. */
 :root {
     color-scheme: dark;
 
-    /* Surfaces, darkest to most raised */
-    --color-bg:              #0A0A0C;   /* page */
-    --color-surface:         #111114;   /* sidebar, card, panels */
-    --color-field:           #16161A;   /* inputs, pickers */
-    --color-key:             #1A1A1F;   /* digit keys */
-    --color-raised:          #24242B;   /* operator and function keys, popovers */
-    --color-raised-strong:   #2E2E36;   /* selected neutral item */
+    /* Backdrop: a cool light from the top left, near-black to the right */
+    --color-bg: #0A0C10;
+    --backdrop:
+        radial-gradient(75vmax 60vmax at 0% 18%, rgba(196, 206, 222, 0.42), transparent 70%),
+        radial-gradient(50vmax 40vmax at 32% 0%, rgba(170, 182, 200, 0.14), transparent 70%),
+        radial-gradient(70vmax 60vmax at 90% 10%, rgba(47, 107, 235, 0.10), transparent 62%),
+        radial-gradient(80vmax 70vmax at 100% 100%, rgba(34, 211, 238, 0.08), transparent 60%),
+        linear-gradient(160deg, #181C22 0%, #0C0E12 55%, #08090C 100%);
 
-    /* Lines */
-    --color-border-subtle:   #222228;   /* dividers and card edges (decorative) */
-    --color-border-control:  #666670;   /* key and field edges: 3.3:1 on the surface */
+    /* Glass. The hero card is dense enough that its text keeps its contrast
+       wherever it sits; the darker panels hold navigation and History. */
+    --glass-hero:
+        radial-gradient(130% 55% at 0% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
+        linear-gradient(150deg, rgba(82, 88, 99, 0.84) 0%, rgba(60, 65, 75, 0.88) 45%, rgba(38, 42, 49, 0.9) 100%);
+    --glass-panel: rgba(26, 30, 37, 0.74);
+    --glass-chip: rgba(255, 255, 255, 0.08);
+    --glass-edge: rgba(255, 255, 255, 0.12);
+    --glass-blur: blur(24px) saturate(140%);
 
-    /* Text: every pair here is 4.5:1 or more on every surface above */
-    --color-text:            #F4F4F5;
-    --color-text-muted:      #A1A1AA;
-    --color-text-placeholder:#8B8B95;
+    /* Dark insets: the display screen, fields and lists */
+    --color-inset: rgba(6, 8, 12, 0.55);
+    --color-inset-strong: rgba(6, 8, 12, 0.7);
+    --shadow-inset: inset 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 
-    /* The one accent, and the tokens derived from it */
-    --color-accent:          #00E284;   /* rgb(0, 226, 132) */
-    --color-accent-hover:    #33E89D;
-    --color-accent-pressed:  #00C673;
-    --color-accent-subtle:   rgba(0, 226, 132, 0.14);
-    --color-on-accent:       #03130B;
-    --color-focus-ring:      var(--color-accent);
+    /* Tactile pills: light (default), blue-tinted (operators and functions), blue (active) */
+    --pill:        linear-gradient(180deg, #F6F7F9 0%, #DDE2E9 100%);
+    --pill-tint:   linear-gradient(180deg, #E8EFFE 0%, #CCDAF8 100%);
+    --pill-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(20, 30, 50, 0.10),
+        0 6px 14px -6px rgba(0, 0, 0, 0.6),
+        0 2px 4px rgba(0, 0, 0, 0.25);
+    --pill-shadow-pressed:
+        inset 0 2px 4px rgba(20, 30, 50, 0.20),
+        0 1px 2px rgba(0, 0, 0, 0.3);
+
+    /* Text */
+    --color-text:             #F5F7FA;   /* on glass and dark panels */
+    --color-text-muted:       #C4CBD5;   /* 5.0:1 on the lightest glass */
+    --color-text-placeholder: #9AA3AF;
+    --color-ink:              #12161C;   /* on light pills */
+    --color-ink-muted:        #4A5361;
+
+    /* Accent: blue for active and primary, cyan for glow and focus */
+    --color-accent:           #2F6BEB;   /* fill; white text on it is 4.75:1 */
+    --color-accent-hover:     #2A61D6;
+    --color-accent-pressed:   #2456C2;
+    --color-accent-subtle:    rgba(59, 130, 246, 0.24);
+    --color-accent-text:      #A8C7FF;   /* blue text on glass and dark panels */
+    --color-accent-ink:       #1E4FCC;   /* blue text on light pills */
+    --color-on-accent:        #FFFFFF;
+    --color-glow:             #22D3EE;
+    --color-glow-soft:        rgba(34, 211, 238, 0.38);
+    --color-focus-ring:       #3BDDF5;
 
     /* Status */
-    --color-danger:          #FF6B6B;
-    --color-danger-subtle:   rgba(255, 107, 107, 0.12);
-    --color-warning:         #F5B942;
-    --color-warning-subtle:  rgba(245, 185, 66, 0.12);
+    --color-danger:           #FFADA6;   /* on glass and dark panels */
+    --color-danger-ink:       #B42318;   /* on light pills */
+    --color-danger-subtle:    rgba(255, 99, 88, 0.16);
+    --color-warning:          #FFD27A;
+    --color-warning-subtle:   rgba(245, 185, 66, 0.16);
 
-    /* Data colours (BMI scale only, never used for controls) */
-    --color-data-under:      #7EB8F7;
-    --color-data-healthy:    var(--color-accent);
-    --color-data-over:       var(--color-warning);
-    --color-data-obese:      var(--color-danger);
+    /* BMI data colors (data, not interface accents) */
+    --color-data-under:   #8EC5FF;
+    --color-data-healthy: #5EE6A8;
+    --color-data-over:    #FFD27A;
+    --color-data-obese:   #FF9A90;
 
-    /* Interaction state layers: laid over a control and faded with opacity */
-    --state-hover:           rgba(255, 255, 255, 0.06);
-    --state-pressed:         rgba(255, 255, 255, 0.10);
-    --state-hover-on-accent:   rgba(255, 255, 255, 0.20);   /* lands on --color-accent-hover */
-    --state-pressed-on-accent: rgba(0, 0, 0, 0.12);         /* lands on --color-accent-pressed */
-    --color-scrim:           rgba(0, 0, 0, 0.64);
+    /* Edges */
+    --color-border-subtle:  rgba(255, 255, 255, 0.10);
+    --color-border-control: #B4BCC7;   /* field edges: 4.3:1 on the lightest glass */
+
+    /* State layers (only their opacity animates) */
+    --state-hover:             rgba(255, 255, 255, 0.08);
+    --state-pressed:           rgba(255, 255, 255, 0.14);
+    --state-hover-light:       rgba(255, 255, 255, 0.5);
+    --state-pressed-light:     rgba(18, 22, 28, 0.08);
+    --state-hover-on-accent:   rgba(0, 0, 0, 0.1);
+    --state-pressed-on-accent: rgba(0, 0, 0, 0.18);
+    --color-scrim:             rgba(4, 6, 10, 0.62);
 
     /* Type */
     --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -100,8 +140,8 @@
     --text-xs:   0.75rem;    /* 12px: tags, uppercase labels */
     --text-sm:   0.875rem;   /* 14px: helper text, notes, secondary */
     --text-md:   1rem;       /* 16px: body, inputs */
-    --text-lg:   1.25rem;    /* 20px: keys, value inputs */
-    --text-xl:   1.5rem;     /* 24px: page title */
+    --text-lg:   1.25rem;    /* 20px: value inputs, key labels */
+    --text-xl:   1.5rem;     /* 24px: page title, operator glyphs */
     --text-2xl:  2rem;       /* 32px */
     --leading-tight: 1.2;
     --leading-normal: 1.5;
@@ -110,7 +150,7 @@
     --weight-medium: 500;
     --weight-semibold: 600;
 
-    /* Spacing: 4/8 rhythm */
+    /* Spacing (4px base) */
     --space-xs:  4px;
     --space-sm:  8px;
     --space-ms:  12px;
@@ -120,20 +160,20 @@
     --space-2xl: 48px;
     --space-3xl: 64px;
 
-    /* Radius */
-    --radius-sm:   8px;
-    --radius-md:   12px;    /* fields */
-    --radius-key:  14px;    /* keys */
-    --radius-lg:   20px;    /* panels, sheets */
-    --radius-card: 24px;
+    /* Radius: pills are fully round */
+    --radius-sm:   10px;
+    --radius-md:   14px;
+    --radius-lg:   22px;    /* screens, lists, sheets */
+    --radius-xl:   28px;    /* side panels */
+    --radius-card: 32px;
     --radius-full: 999px;
 
-    /* Elevation (one scale) */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
-    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.50);
-    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.60);
-    --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);   /* faint top edge on keys */
+    /* Elevation */
+    --shadow-sm:   0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-md:   0 10px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg:   0 18px 40px rgba(0, 0, 0, 0.55);
+    --shadow-card: 0 40px 80px -24px rgba(0, 0, 0, 0.7), 0 14px 28px rgba(0, 0, 0, 0.35);
+    --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 
     /* Motion: enter eases out, exit is faster and eases in */
     --dur-press:  120ms;
@@ -145,9 +185,10 @@
     --ease-in:  cubic-bezier(0.4, 0, 1, 1);
 
     /* Layout */
-    --sidebar-w: 248px;
+    --sidebar-w: 264px;
     --history-w: 320px;
     --card-w:    28.75rem;  /* 460px at the default text size; grows with the browser text size */
+    --card-h:    46rem;     /* keypad cards on tablets and desktops (they shrink to fit) */
     --topbar-h:  56px;
     --control-h: 48px;
     --target-min: 44px;
@@ -166,23 +207,29 @@
     box-sizing: border-box;
 }
 
+/* One screen: the page itself never scrolls. Every layout is sized to fit
+   the viewport (layout.css and calculator.css); only long lists such as
+   History or the currency picker scroll inside their own panel. */
 html {
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    background-image: var(--backdrop);
+    background-repeat: no-repeat;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
 
 body {
+    height: 100%;
     margin: 0;
-    min-height: 100vh;
-    min-height: 100dvh;
-    background: var(--color-bg);
+    overflow: hidden;
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: var(--text-md);
     line-height: var(--leading-normal);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
 }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure {
@@ -288,13 +335,7 @@ input, output, dd, .result, .operation, .tabular {
 }
 
 a {
-    color: var(--color-accent);
-}
-
-/* Scroll lock while a drawer is open */
-html.is-scroll-locked,
-html.is-scroll-locked body {
-    overflow: hidden;
+    color: var(--color-accent-text);
 }
 
 /* Reduced motion: keep state changes, drop the movement */

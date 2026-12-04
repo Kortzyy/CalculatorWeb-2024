@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0A0A0C">
+    <meta name="theme-color" content="#0A0C10">
     <title>Calculator — Currency</title>
 
     <link rel="stylesheet" href="../assets/css/base.css">
@@ -39,6 +39,8 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
 </svg>
 
 <a class="skip-link" href="#main">Skip to the calculator</a>
@@ -82,8 +84,6 @@
 
         <main class="calculator calc-form" id="main" tabindex="-1" aria-label="Currency converter">
 
-        <p class="card-intro">Convert money between world currencies using the latest available reference exchange rates.</p>
-
         <!-- 1. Converted amount -->
         <section class="display" aria-label="Result">
             <div class="operation" id="operation"></div>
@@ -109,7 +109,12 @@
                         <span class="picker-text"><span class="picker-symbol cc-code">USD</span><span class="picker-name cc-name">Loading…</span></span>
                         <svg class="icon picker-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
+                    <!-- The list opens over the card, so it never runs off the screen -->
                     <div class="cc-popup" hidden>
+                        <div class="cc-popup-head">
+                            <span class="cc-popup-title" aria-hidden="true">From currency</span>
+                            <button type="button" class="icon-btn cc-close" tabindex="-1" aria-label="Close the From currency list"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+                        </div>
                         <input class="field-input cc-search" type="text" role="combobox" autocomplete="off" spellcheck="false"
                                aria-autocomplete="list" aria-expanded="true" aria-controls="fromOptions"
                                aria-label="Search From currency" placeholder="Search code or name">
@@ -117,7 +122,7 @@
                     </div>
                 </div>
 
-                <button type="button" class="icon-btn btn-outline swap-btn" id="swapBtn" aria-label="Swap From and To currencies" title="Swap currencies"><svg class="icon" aria-hidden="true"><use href="#i-swap-h"/></svg></button>
+                <button type="button" class="icon-btn btn-light swap-btn" id="swapBtn" aria-label="Swap From and To currencies" title="Swap currencies"><svg class="icon" aria-hidden="true"><use href="#i-swap-h"/></svg></button>
 
                 <div class="cc-field" id="toField">
                     <span class="field-label cc-label" id="toLabel">To</span>
@@ -125,7 +130,12 @@
                         <span class="picker-text"><span class="picker-symbol cc-code">PHP</span><span class="picker-name cc-name">Loading…</span></span>
                         <svg class="icon picker-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
+                    <!-- The list opens over the card, so it never runs off the screen -->
                     <div class="cc-popup" hidden>
+                        <div class="cc-popup-head">
+                            <span class="cc-popup-title" aria-hidden="true">To currency</span>
+                            <button type="button" class="icon-btn cc-close" tabindex="-1" aria-label="Close the To currency list"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+                        </div>
                         <input class="field-input cc-search" type="text" role="combobox" autocomplete="off" spellcheck="false"
                                aria-autocomplete="list" aria-expanded="true" aria-controls="toOptions"
                                aria-label="Search To currency" placeholder="Search code or name">
@@ -140,25 +150,13 @@
             <span class="cc-spinner" aria-hidden="true"></span>
             <svg class="icon cc-status-icon" aria-hidden="true"><use href="#i-alert"/></svg>
             <span class="cc-status-text" id="ccStatusText"></span>
-            <button type="button" class="btn btn-outline cc-retry" id="retryBtn" hidden><svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"/></svg><span>Retry</span></button>
+            <button type="button" class="btn btn-light cc-retry" id="retryBtn" hidden><svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"/></svg><span>Retry</span></button>
         </div>
 
-        <!-- 4. Exchange rate details -->
-        <dl class="info-list cc-info" id="ccInfo" aria-label="Exchange rate details">
-            <div><dt>Rate</dt>         <dd id="rateText">—</dd></div>
-            <div><dt>From</dt>         <dd id="fromText">—</dd></div>
-            <div><dt>To</dt>           <dd id="toText">—</dd></div>
-            <div><dt>Rate date</dt>    <dd id="dateText">—</dd></div>
-            <div><dt>Last updated</dt> <dd id="fetchedText">—</dd></div>
-            <div><dt>Source</dt>       <dd><a href="https://www.frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a></dd></div>
-        </dl>
-        <p class="card-note">Reference rates from central banks and other official sources. They update during the day and are not live trading prices.</p>
-
-        <!-- 5. Refresh -->
-        <button type="button" class="btn btn-outline btn-block cc-refresh" id="refreshBtn">
-            <svg class="icon cc-refresh-icon" aria-hidden="true"><use href="#i-refresh"/></svg>
-            <span class="cc-refresh-label">Refresh Rates</span>
-        </button>
+        <!-- Everything else (every unit, notes, sources) is one tap away, so the card fits one screen -->
+        <div class="card-actions">
+            <button type="button" class="btn card-action" id="detailsBtn" aria-haspopup="dialog" aria-controls="detailsPanel" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Rate details</span></button>
+        </div>
 
         </main>
 
@@ -178,10 +176,37 @@
             <p class="history-empty-text">Your conversions will show up here. Select one to copy its result.</p>
         </div>
         <div class="panel-foot">
-            <button type="button" class="btn btn-outline btn-danger" id="clearHistoryBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Clear History</span></button>
+            <button type="button" class="btn btn-danger" id="clearHistoryBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Clear History</span></button>
         </div>
         <p class="sr-only" id="historyStatus" role="status"></p>
     </aside>
+
+    <!-- Details: a bottom sheet on phones, a dialog on larger screens (menu.js) -->
+    <section class="details-panel" id="detailsPanel" role="dialog" aria-modal="true" aria-labelledby="detailsTitle" tabindex="-1">
+        <div class="panel-head">
+            <span class="sheet-handle" aria-hidden="true"></span>
+            <h2 class="panel-title" id="detailsTitle">Rate details</h2>
+            <button type="button" class="icon-btn" id="detailsClose" aria-label="Close rate details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="details-body">
+            <p class="card-intro">Convert money between world currencies using the latest available reference exchange rates.</p>
+
+            <dl class="info-list cc-info" id="ccInfo" aria-label="Exchange rate details">
+                <div><dt>Rate</dt>         <dd id="rateText">—</dd></div>
+                <div><dt>From</dt>         <dd id="fromText">—</dd></div>
+                <div><dt>To</dt>           <dd id="toText">—</dd></div>
+                <div><dt>Rate date</dt>    <dd id="dateText">—</dd></div>
+                <div><dt>Last updated</dt> <dd id="fetchedText">—</dd></div>
+                <div><dt>Source</dt>       <dd><a href="https://www.frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a></dd></div>
+            </dl>
+            <p class="card-note">Reference rates from central banks and other official sources. They update during the day and are not live trading prices.</p>
+
+            <button type="button" class="btn btn-light btn-block cc-refresh" id="refreshBtn">
+                <svg class="icon cc-refresh-icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+                <span class="cc-refresh-label">Refresh Rates</span>
+            </button>
+        </div>
+    </section>
 
     <div class="scrim" id="scrim"></div>
 

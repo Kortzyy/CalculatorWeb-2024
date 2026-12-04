@@ -462,6 +462,8 @@ function createPicker(field, onPick) {
     }
 
     trigger.addEventListener("click", () => (popup.hidden ? open() : close()));
+    // The list opens over the card, so it has its own close button (Esc works too)
+    field.querySelector(".cc-close")?.addEventListener("click", () => close(true));
     trigger.addEventListener("keydown", (e) => {
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault();

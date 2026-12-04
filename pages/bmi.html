@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0A0A0C">
+    <meta name="theme-color" content="#0A0C10">
     <title>Calculator — BMI</title>
 
     <link rel="stylesheet" href="../assets/css/base.css">
@@ -39,6 +39,8 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
 </svg>
 
 <a class="skip-link" href="#main">Skip to the calculator</a>
@@ -82,20 +84,34 @@
 
         <main class="calculator calc-form" id="main" tabindex="-1" aria-label="BMI calculator">
 
-        <p class="card-intro">Work out your body mass index (BMI) from your height and weight.</p>
-
-        <!-- 1. BMI + category -->
-        <section class="display" aria-label="Result">
+        <!-- 1. BMI, its category, and where it falls on the scale (the category says the same in words) -->
+        <section class="display bm-display" aria-label="Result">
             <div class="operation" id="operation"></div>
             <div class="result" id="result" aria-live="polite">—</div>
             <div class="bm-category" id="category" aria-live="polite"></div>
+            <div class="bm-scale" aria-hidden="true">
+                <div class="bm-bar">
+                    <div class="bm-track">
+                        <span class="bm-seg" data-cat="under"></span>
+                        <span class="bm-seg" data-cat="healthy"></span>
+                        <span class="bm-seg" data-cat="over"></span>
+                        <span class="bm-seg" data-cat="obese"></span>
+                    </div>
+                    <span class="bm-marker" id="marker" hidden></span>
+                </div>
+                <div class="bm-ticks">
+                    <span style="left: 14%">18.5</span>
+                    <span style="left: 40%">25</span>
+                    <span style="left: 60%">30</span>
+                </div>
+            </div>
         </section>
 
         <!-- 2. Unit system, height and weight -->
         <section class="form-stack" aria-label="Height and weight">
             <fieldset class="choice-set bm-units" id="unitSystem">
                 <legend class="field-label">Units</legend>
-                <div class="choice-options choice-2">
+                <div class="choice-options choice-2 choice-inline">
                     <label class="choice bm-unit"><input type="radio" name="units" value="metric" checked><span class="choice-box bm-box"><span class="choice-symbol bm-system">Metric</span><span class="choice-name bm-name">cm · kg</span></span></label>
                     <label class="choice bm-unit"><input type="radio" name="units" value="us"><span class="choice-box bm-box"><span class="choice-symbol bm-system">US</span><span class="choice-name bm-name">ft · in · lb</span></span></label>
                 </div>
@@ -134,34 +150,10 @@
             </div>
         </section>
 
-        <!-- 3. Where the BMI falls on the scale (the category text above says the same in words) -->
-        <div class="bm-scale" aria-hidden="true">
-            <div class="bm-bar">
-                <div class="bm-track">
-                    <span class="bm-seg" data-cat="under"></span>
-                    <span class="bm-seg" data-cat="healthy"></span>
-                    <span class="bm-seg" data-cat="over"></span>
-                    <span class="bm-seg" data-cat="obese"></span>
-                </div>
-                <span class="bm-marker" id="marker" hidden></span>
-            </div>
-            <div class="bm-ticks">
-                <span style="left: 14%">18.5</span>
-                <span style="left: 40%">25</span>
-                <span style="left: 60%">30</span>
-            </div>
+        <!-- Everything else (every unit, notes, sources) is one tap away, so the card fits one screen -->
+        <div class="card-actions">
+            <button type="button" class="btn card-action" id="detailsBtn" aria-haspopup="dialog" aria-controls="detailsPanel" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>BMI details</span></button>
         </div>
-
-        <!-- 4. Formula, categories and healthy weight range -->
-        <dl class="info-list bm-info" aria-label="BMI details">
-            <div><dt>Formula</dt><dd id="formulaText">BMI = kg ÷ m²</dd></div>
-            <div data-cat="under"><dt><span class="bm-dot"></span>Underweight <span class="tag bm-tag"></span></dt><dd>Below 18.5</dd></div>
-            <div data-cat="healthy"><dt><span class="bm-dot"></span>Healthy weight <span class="tag bm-tag"></span></dt><dd>18.5 – 24.9</dd></div>
-            <div data-cat="over"><dt><span class="bm-dot"></span>Overweight <span class="tag bm-tag"></span></dt><dd>25 – 29.9</dd></div>
-            <div data-cat="obese"><dt><span class="bm-dot"></span>Obesity <span class="tag bm-tag"></span></dt><dd>30 or more</dd></div>
-            <div class="bm-range"><dt>Healthy weight for your height</dt><dd id="rangeText">—</dd></div>
-        </dl>
-        <p class="card-note">Uses the WHO categories for adults aged 20 and older. BMI is a quick screening number: it doesn't measure body fat and isn't meant for children, teens or pregnancy. Talk to a doctor about your health.</p>
 
         </main>
 
@@ -181,10 +173,32 @@
             <p class="history-empty-text">Your BMI results will show up here. Select one to copy it.</p>
         </div>
         <div class="panel-foot">
-            <button type="button" class="btn btn-outline btn-danger" id="clearHistoryBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Clear History</span></button>
+            <button type="button" class="btn btn-danger" id="clearHistoryBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Clear History</span></button>
         </div>
         <p class="sr-only" id="historyStatus" role="status"></p>
     </aside>
+
+    <!-- Details: a bottom sheet on phones, a dialog on larger screens (menu.js) -->
+    <section class="details-panel" id="detailsPanel" role="dialog" aria-modal="true" aria-labelledby="detailsTitle" tabindex="-1">
+        <div class="panel-head">
+            <span class="sheet-handle" aria-hidden="true"></span>
+            <h2 class="panel-title" id="detailsTitle">BMI details</h2>
+            <button type="button" class="icon-btn" id="detailsClose" aria-label="Close bmi details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="details-body">
+            <p class="card-intro">Work out your body mass index (BMI) from your height and weight.</p>
+
+            <dl class="info-list bm-info" aria-label="BMI details">
+                <div><dt>Formula</dt><dd id="formulaText">BMI = kg ÷ m²</dd></div>
+                <div data-cat="under"><dt><span class="bm-dot"></span>Underweight <span class="tag bm-tag"></span></dt><dd>Below 18.5</dd></div>
+                <div data-cat="healthy"><dt><span class="bm-dot"></span>Healthy weight <span class="tag bm-tag"></span></dt><dd>18.5 – 24.9</dd></div>
+                <div data-cat="over"><dt><span class="bm-dot"></span>Overweight <span class="tag bm-tag"></span></dt><dd>25 – 29.9</dd></div>
+                <div data-cat="obese"><dt><span class="bm-dot"></span>Obesity <span class="tag bm-tag"></span></dt><dd>30 or more</dd></div>
+                <div class="bm-range"><dt>Healthy weight for your height</dt><dd id="rangeText">—</dd></div>
+            </dl>
+            <p class="card-note">Uses the WHO categories for adults aged 20 and older. BMI is a quick screening number: it doesn't measure body fat and isn't meant for children, teens or pregnancy. Talk to a doctor about your health.</p>
+        </div>
+    </section>
 
     <div class="scrim" id="scrim"></div>
 

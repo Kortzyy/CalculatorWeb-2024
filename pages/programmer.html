@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0A0A0C">
+    <meta name="theme-color" content="#0A0C10">
     <title>Calculator — Programmer</title>
 
     <link rel="stylesheet" href="../assets/css/base.css">
@@ -39,6 +39,8 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
 </svg>
 
 <a class="skip-link" href="#main">Skip to the calculator</a>
@@ -82,86 +84,81 @@
 
         <main class="calculator calc-keypad calc-programmer" id="main" tabindex="-1" aria-label="Programmer calculator">
 
-        <section class="display" aria-label="Display">
-            <div class="operation" id="operation" aria-live="polite"></div>
-            <div class="result" id="result" aria-live="polite">0</div>
-        </section>
+        <!-- Screen and modes. programmer.js listens here for the number base (the readout rows)
+             and the bit width; each group's buttons sit inside one .mode-group -->
+        <div class="mode-bar">
+            <div class="screen">
+                <section class="display" aria-label="Display">
+                    <div class="operation" id="operation" aria-live="polite"></div>
+                    <div class="result" id="result" aria-live="polite">0</div>
+                </section>
 
-        <!-- The value in every base, each with its own copy button -->
-        <section class="readouts" aria-label="Value in each base">
-            <div class="readout" data-base="HEX">
-                <span class="readout-label">HEX</span>
-                <span class="readout-value" id="hexDisplay">0</span>
-                <button type="button" class="icon-btn copy-btn" data-copy="hexDisplay" aria-label="Copy HEX value" title="Copy HEX value"><svg class="icon icon-sm copy-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm copy-done" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-sm copy-failed" aria-hidden="true"><use href="#i-alert"/></svg></button>
+                <!-- The value in every base. Select a row to type in that base; each row has its own copy button -->
+                <div class="readouts mode-group" role="group" aria-label="Number base">
+                    <div class="readout" data-base="HEX">
+                        <button type="button" class="readout-select base-btn" data-base="HEX" aria-pressed="false"
+                                aria-labelledby="hexLabel" aria-describedby="hexDisplay"><span class="readout-label" id="hexLabel">HEX</span><span class="readout-value" id="hexDisplay">0</span></button>
+                        <button type="button" class="icon-btn copy-btn" data-copy="hexDisplay" aria-label="Copy HEX value" title="Copy HEX value"><svg class="icon icon-sm copy-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm copy-done" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-sm copy-failed" aria-hidden="true"><use href="#i-alert"/></svg></button>
+                    </div>
+                    <div class="readout" data-base="DEC">
+                        <button type="button" class="readout-select base-btn active" data-base="DEC" aria-pressed="true"
+                                aria-labelledby="decLabel" aria-describedby="decDisplay"><span class="readout-label" id="decLabel">DEC</span><span class="readout-value" id="decDisplay">0</span></button>
+                        <button type="button" class="icon-btn copy-btn" data-copy="decDisplay" aria-label="Copy DEC value" title="Copy DEC value"><svg class="icon icon-sm copy-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm copy-done" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-sm copy-failed" aria-hidden="true"><use href="#i-alert"/></svg></button>
+                    </div>
+                    <div class="readout" data-base="OCT">
+                        <button type="button" class="readout-select base-btn" data-base="OCT" aria-pressed="false"
+                                aria-labelledby="octLabel" aria-describedby="octDisplay"><span class="readout-label" id="octLabel">OCT</span><span class="readout-value" id="octDisplay">0</span></button>
+                        <button type="button" class="icon-btn copy-btn" data-copy="octDisplay" aria-label="Copy OCT value" title="Copy OCT value"><svg class="icon icon-sm copy-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm copy-done" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-sm copy-failed" aria-hidden="true"><use href="#i-alert"/></svg></button>
+                    </div>
+                    <div class="readout" data-base="BIN">
+                        <button type="button" class="readout-select base-btn" data-base="BIN" aria-pressed="false"
+                                aria-labelledby="binLabel" aria-describedby="binDisplay"><span class="readout-label" id="binLabel">BIN</span><span class="readout-value" id="binDisplay">0</span></button>
+                        <button type="button" class="icon-btn copy-btn" data-copy="binDisplay" aria-label="Copy BIN value" title="Copy BIN value"><svg class="icon icon-sm copy-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm copy-done" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-sm copy-failed" aria-hidden="true"><use href="#i-alert"/></svg></button>
+                    </div>
+                </div>
             </div>
-            <div class="readout" data-base="DEC">
-                <span class="readout-label">DEC</span>
-                <span class="readout-value" id="decDisplay">0</span>
-                <button type="button" class="icon-btn copy-btn" data-copy="decDisplay" aria-label="Copy DEC value" title="Copy DEC value"><svg class="icon icon-sm copy-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm copy-done" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-sm copy-failed" aria-hidden="true"><use href="#i-alert"/></svg></button>
-            </div>
-            <div class="readout" data-base="OCT">
-                <span class="readout-label">OCT</span>
-                <span class="readout-value" id="octDisplay">0</span>
-                <button type="button" class="icon-btn copy-btn" data-copy="octDisplay" aria-label="Copy OCT value" title="Copy OCT value"><svg class="icon icon-sm copy-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm copy-done" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-sm copy-failed" aria-hidden="true"><use href="#i-alert"/></svg></button>
-            </div>
-            <div class="readout" data-base="BIN">
-                <span class="readout-label">BIN</span>
-                <span class="readout-value" id="binDisplay">0</span>
-                <button type="button" class="icon-btn copy-btn" data-copy="binDisplay" aria-label="Copy BIN value" title="Copy BIN value"><svg class="icon icon-sm copy-idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm copy-done" aria-hidden="true"><use href="#i-check"/></svg><svg class="icon icon-sm copy-failed" aria-hidden="true"><use href="#i-alert"/></svg></button>
-            </div>
-        </section>
-        <p class="sr-only" id="copyStatus" role="status"></p>
+            <p class="sr-only" id="copyStatus" role="status"></p>
 
-        <!-- Base and bit width: each group's buttons stay direct children of one parent (programmer.js) -->
-        <section class="mode-bar" aria-label="Number base and bit width">
-            <div class="segmented mode-group" role="group" aria-label="Number base">
-                <button type="button" class="seg-btn base-btn" data-base="HEX" aria-pressed="false">HEX</button>
-                <button type="button" class="seg-btn base-btn active" data-base="DEC" aria-pressed="true">DEC</button>
-                <button type="button" class="seg-btn base-btn" data-base="OCT" aria-pressed="false">OCT</button>
-                <button type="button" class="seg-btn base-btn" data-base="BIN" aria-pressed="false">BIN</button>
+            <div class="segmented mode-group width-group" role="group" aria-label="Bit width">
+                <button type="button" class="seg-btn" data-width="8" aria-pressed="false">8-bit</button>
+                <button type="button" class="seg-btn" data-width="16" aria-pressed="false">16-bit</button>
+                <button type="button" class="seg-btn active" data-width="32" aria-pressed="true">32-bit</button>
+                <button type="button" class="seg-btn" data-width="64" aria-pressed="false">64-bit</button>
             </div>
-            <div class="segmented mode-group" role="group" aria-label="Bit width">
-                <button type="button" class="seg-btn base-btn" data-width="8" aria-pressed="false">8-bit</button>
-                <button type="button" class="seg-btn base-btn" data-width="16" aria-pressed="false">16-bit</button>
-                <button type="button" class="seg-btn base-btn active" data-width="32" aria-pressed="true">32-bit</button>
-                <button type="button" class="seg-btn base-btn" data-width="64" aria-pressed="false">64-bit</button>
-            </div>
-        </section>
+        </div>
 
-        <!-- Keypad: clear row, then bitwise | digits | operators -->
+        <!-- Keypad: clear and delete · bitwise · hex and decimal digits · operators -->
         <section class="keypad" aria-label="Keypad">
-            <div class="keys keys-prog-top">
+            <div class="keys keys-prog">
                 <button type="button" class="key key-danger" data-action="clear" aria-label="All clear">AC</button>
                 <button type="button" class="key key-fn" data-action="delete" aria-label="Delete"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-delete"/></svg></button>
-            </div>
-            <div class="keys keys-prog">
-                <button type="button" class="key key-fn key-sm" data-op="&amp;">AND</button>
                 <button type="button" class="key" data-num="D">D</button>
                 <button type="button" class="key" data-num="E">E</button>
                 <button type="button" class="key" data-num="F">F</button>
                 <button type="button" class="key key-fn" data-op="/" aria-label="Divide">÷</button>
-                <button type="button" class="key key-fn key-sm" data-op="|">OR</button>
+                <button type="button" class="key key-alt key-sm" data-op="&amp;">AND</button>
+                <button type="button" class="key key-alt key-sm" data-op="|">OR</button>
                 <button type="button" class="key" data-num="A">A</button>
                 <button type="button" class="key" data-num="B">B</button>
                 <button type="button" class="key" data-num="C">C</button>
                 <button type="button" class="key key-fn" data-op="*" aria-label="Multiply">×</button>
-                <button type="button" class="key key-fn key-sm" data-op="^">XOR</button>
+                <button type="button" class="key key-alt key-sm" data-op="^">XOR</button>
+                <button type="button" class="key key-alt key-sm" data-action="not">NOT</button>
                 <button type="button" class="key" data-num="7">7</button>
                 <button type="button" class="key" data-num="8">8</button>
                 <button type="button" class="key" data-num="9">9</button>
                 <button type="button" class="key key-fn" data-op="-" aria-label="Subtract">−</button>
-                <button type="button" class="key key-fn key-sm" data-action="not">NOT</button>
+                <button type="button" class="key key-alt key-sm" data-op="&lt;&lt;" aria-label="Shift left">&lt;&lt;</button>
+                <button type="button" class="key key-alt key-sm" data-op="&gt;&gt;" aria-label="Shift right">&gt;&gt;</button>
                 <button type="button" class="key" data-num="4">4</button>
                 <button type="button" class="key" data-num="5">5</button>
                 <button type="button" class="key" data-num="6">6</button>
                 <button type="button" class="key key-fn" data-op="+" aria-label="Add">+</button>
-                <button type="button" class="key key-fn key-sm" data-op="&lt;&lt;" aria-label="Shift left">&lt;&lt;</button>
+                <button type="button" class="key key-wide" data-num="0">0</button>
                 <button type="button" class="key" data-num="1">1</button>
                 <button type="button" class="key" data-num="2">2</button>
                 <button type="button" class="key" data-num="3">3</button>
-                <button type="button" class="key key-eq key-tall" data-action="equal" aria-label="Equals">=</button>
-                <button type="button" class="key key-fn key-sm" data-op="&gt;&gt;" aria-label="Shift right">&gt;&gt;</button>
-                <button type="button" class="key key-wide-3" data-num="0">0</button>
+                <button type="button" class="key key-eq" data-action="equal" aria-label="Equals">=</button>
             </div>
         </section>
 
@@ -183,7 +180,7 @@
             <p class="history-empty-text">Your calculations will show up here. Select one to copy its result.</p>
         </div>
         <div class="panel-foot">
-            <button type="button" class="btn btn-outline btn-danger" id="clearHistoryBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Clear History</span></button>
+            <button type="button" class="btn btn-danger" id="clearHistoryBtn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Clear History</span></button>
         </div>
         <p class="sr-only" id="historyStatus" role="status"></p>
     </aside>
