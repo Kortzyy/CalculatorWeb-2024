@@ -520,7 +520,7 @@ function setResult(text, pending) {
     resultEl.textContent = text;
     resultEl.classList.toggle("is-pending", pending);
     const len = text.length;
-    resultEl.style.fontSize = len > 22 ? "1.2rem" : len > 16 ? "1.5rem" : len > 12 ? "1.8rem" : "2.2rem";
+    resultEl.dataset.size = len > 18 ? "s" : len > 13 ? "m" : len > 10 ? "l" : "xl";
 }
 
 function renderStatus(rate, loading) {
@@ -559,6 +559,8 @@ function render() {
     amountMsg.classList.toggle("is-error", invalid);
     amountInput.setAttribute("aria-invalid", String(invalid));
 
+    $("#amountUnit").textContent = fromCode;
+
     // Converted amount
     if (amount.error) {
         operationEl.textContent = "";
@@ -576,6 +578,11 @@ function render() {
     $("#dateText").textContent    = rate ? formatRateDate(rate.date) + (rate.saved ? " (saved)" : "") : "—";
     $("#fetchedText").textContent = rate ? formatFetched(rate.fetchedAt) : "—";
     $("#ccInfo").classList.toggle("is-saved", Boolean(rate?.saved));
+
+    // While the first rate for this pair loads, its places show a skeleton
+    const skeleton = loading && !rate;
+    resultEl.classList.toggle("is-loading", skeleton && !amount.error);
+    $("#ccInfo").classList.toggle("is-loading", skeleton);
 
     fromPicker.update(fromCode, listState);
     toPicker.update(toCode, listState);
@@ -605,14 +612,6 @@ retryBtn.addEventListener("click", refreshAll);
 // Back online after a failure: try again on its own
 window.addEventListener("online", () => {
     if (rateError || listState === "error") refreshAll();
-});
-
-/* Small screens: history is an overlay, so close it when tapping outside */
-document.addEventListener("click", (e) => {
-    if (!matchMedia("(max-width: 1100px)").matches) return;
-    if (!historyPanel.contains(e.target) && !e.target.closest(".history-toggle")) {
-        historyPanel.classList.remove("active");
-    }
 });
 
 /* ── Start ── */

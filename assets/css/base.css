@@ -1,69 +1,311 @@
 /* =============================================
-   base.css — CSS Variables, Reset, Shared Styles
+   base.css — Design tokens, fonts, reset and global rules
+   Source of truth: design-system/calculatorweb/MASTER.md
    ============================================= */
 
-:root {
-    --bg:          #0c0c0c;
-    --calc-bg:     #111;
-    --btn:         #383737;
-    --btn-hover:   #2a2a2a;
-    --accent:      rgb(0, 226, 132);
-    --text:        #ffffff;
-    --muted:       #8a8a8a;
-    --history-bg:  #141414;
+/* ── Fonts (self-hosted, so every page works offline) ──
+   Inter and JetBrains Mono are under the SIL Open Font License 1.1:
+   see assets/fonts/LICENSE-*.txt. Each subset is only downloaded
+   when the page uses a character from its unicode-range. */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+                   U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+                   U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/inter-greek-wght-normal.woff2") format("woff2");
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+                   U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* ── Design tokens ──
+   Named by role, not by value, so a light theme only has to
+   redefine this block. Breakpoints (media queries can't read
+   custom properties): 375 · 768 · 1024 · 1280 · 1440. */
+:root {
+    color-scheme: dark;
+
+    /* Surfaces, darkest to most raised */
+    --color-bg:              #0A0A0C;   /* page */
+    --color-surface:         #111114;   /* sidebar, card, panels */
+    --color-field:           #16161A;   /* inputs, pickers */
+    --color-key:             #1A1A1F;   /* digit keys */
+    --color-raised:          #24242B;   /* operator and function keys, popovers */
+    --color-raised-strong:   #2E2E36;   /* selected neutral item */
+
+    /* Lines */
+    --color-border-subtle:   #222228;   /* dividers and card edges (decorative) */
+    --color-border-control:  #666670;   /* key and field edges: 3.3:1 on the surface */
+
+    /* Text: every pair here is 4.5:1 or more on every surface above */
+    --color-text:            #F4F4F5;
+    --color-text-muted:      #A1A1AA;
+    --color-text-placeholder:#8B8B95;
+
+    /* The one accent, and the tokens derived from it */
+    --color-accent:          #00E284;   /* rgb(0, 226, 132) */
+    --color-accent-hover:    #33E89D;
+    --color-accent-pressed:  #00C673;
+    --color-accent-subtle:   rgba(0, 226, 132, 0.14);
+    --color-on-accent:       #03130B;
+    --color-focus-ring:      var(--color-accent);
+
+    /* Status */
+    --color-danger:          #FF6B6B;
+    --color-danger-subtle:   rgba(255, 107, 107, 0.12);
+    --color-warning:         #F5B942;
+    --color-warning-subtle:  rgba(245, 185, 66, 0.12);
+
+    /* Data colours (BMI scale only, never used for controls) */
+    --color-data-under:      #7EB8F7;
+    --color-data-healthy:    var(--color-accent);
+    --color-data-over:       var(--color-warning);
+    --color-data-obese:      var(--color-danger);
+
+    /* Interaction state layers: laid over a control and faded with opacity */
+    --state-hover:           rgba(255, 255, 255, 0.06);
+    --state-pressed:         rgba(255, 255, 255, 0.10);
+    --state-hover-on-accent:   rgba(255, 255, 255, 0.20);   /* lands on --color-accent-hover */
+    --state-pressed-on-accent: rgba(0, 0, 0, 0.12);         /* lands on --color-accent-pressed */
+    --color-scrim:           rgba(0, 0, 0, 0.64);
+
+    /* Type */
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --text-xs:   0.75rem;    /* 12px: tags, uppercase labels */
+    --text-sm:   0.875rem;   /* 14px: helper text, notes, secondary */
+    --text-md:   1rem;       /* 16px: body, inputs */
+    --text-lg:   1.25rem;    /* 20px: keys, value inputs */
+    --text-xl:   1.5rem;     /* 24px: page title */
+    --text-2xl:  2rem;       /* 32px */
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    /* Spacing: 4/8 rhythm */
+    --space-xs:  4px;
+    --space-sm:  8px;
+    --space-ms:  12px;
+    --space-md:  16px;
+    --space-lg:  24px;
+    --space-xl:  32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    /* Radius */
+    --radius-sm:   8px;
+    --radius-md:   12px;    /* fields */
+    --radius-key:  14px;    /* keys */
+    --radius-lg:   20px;    /* panels, sheets */
+    --radius-card: 24px;
+    --radius-full: 999px;
+
+    /* Elevation (one scale) */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.50);
+    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.60);
+    --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);   /* faint top edge on keys */
+
+    /* Motion: enter eases out, exit is faster and eases in */
+    --dur-press:  120ms;
+    --dur-key:    150ms;
+    --dur-state:  180ms;
+    --dur-drawer-in:  240ms;
+    --dur-drawer-out: 180ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in:  cubic-bezier(0.4, 0, 1, 1);
+
+    /* Layout */
+    --sidebar-w: 248px;
+    --history-w: 320px;
+    --card-w:    28.75rem;  /* 460px at the default text size; grows with the browser text size */
+    --topbar-h:  56px;
+    --control-h: 48px;
+    --target-min: 44px;
+
+    /* Display sizes, picked by the scripts with data-size on #result */
+    --display-xl: min(3.75rem, 15cqi);
+    --display-l:  min(3rem, 12cqi);
+    --display-m:  min(2.25rem, 9cqi);
+    --display-s:  min(1.75rem, 7cqi);
+}
+
+/* ── Reset ── */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
-    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
     margin: 0;
-    height: 100vh;
-    background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure {
+    margin: 0;
+}
+
+ul, ol {
+    padding: 0;
+    list-style: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+svg {
+    flex: none;
+}
+
+/* ── Global rules ── */
+
+/* The hidden attribute always wins (Currency and BMI rely on it) */
+[hidden] {
+    display: none !important;
+}
+
+/* Every number lines up in columns */
+input, output, dd, .result, .operation, .tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* One focus ring for every control */
+:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+::selection {
+    background: var(--color-accent-subtle);
+    color: var(--color-text);
+}
+
+/* Icons from the inline Lucide sprite */
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
     overflow: hidden;
 }
 
-/* ── Programmer page: taller layout scrolls instead of being clipped ── */
-body.programmer {
-    height: auto;
-    min-height: 100vh;
-    padding: 16px 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+.icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-/* ── Currency page: taller layout scrolls instead of being clipped ── */
-body.currency {
-    height: auto;
-    min-height: 100vh;
-    padding: 16px 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+.icon-sm { width: 16px; height: 16px; }
+.icon-lg { width: 24px; height: 24px; }
+
+/* Text only screen readers get */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-/* ── Temperature page: taller layout scrolls instead of being clipped ── */
-body.temperature {
-    height: auto;
-    min-height: 100vh;
-    padding: 16px 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+.skip-link {
+    position: fixed;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    z-index: 100;
+    padding: var(--space-ms) var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transform: translateY(-200%);
 }
 
-/* ── BMI, Speed and Time pages: taller layout scrolls instead of being clipped ── */
-body.bmi,
-body.speed,
-body.time {
-    height: auto;
-    min-height: 100vh;
-    padding: 16px 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+.skip-link:focus-visible {
+    transform: none;
+}
+
+a {
+    color: var(--color-accent);
+}
+
+/* Scroll lock while a drawer is open */
+html.is-scroll-locked,
+html.is-scroll-locked body {
+    overflow: hidden;
+}
+
+/* Reduced motion: keep state changes, drop the movement */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
 }

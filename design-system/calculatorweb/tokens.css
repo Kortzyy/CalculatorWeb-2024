@@ -1,0 +1,118 @@
+/* =============================================
+   CalculatorWeb design tokens (dark)
+   Reference copy of the :root block in assets/css/base.css,
+   which is the file the pages load. Change a token there first,
+   then copy the block here. See MASTER.md for the rules.
+   ============================================= */
+
+:root {
+    color-scheme: dark;
+
+    /* Surfaces, darkest to most raised */
+    --color-bg:              #0A0A0C;   /* page */
+    --color-surface:         #111114;   /* sidebar, card, panels */
+    --color-field:           #16161A;   /* inputs, pickers */
+    --color-key:             #1A1A1F;   /* digit keys */
+    --color-raised:          #24242B;   /* operator and function keys, popovers */
+    --color-raised-strong:   #2E2E36;   /* selected neutral item */
+
+    /* Lines */
+    --color-border-subtle:   #222228;   /* dividers and card edges (decorative) */
+    --color-border-control:  #666670;   /* key and field edges: 3.3:1 on the surface */
+
+    /* Text: every pair here is 4.5:1 or more on every surface above */
+    --color-text:            #F4F4F5;
+    --color-text-muted:      #A1A1AA;
+    --color-text-placeholder:#8B8B95;
+
+    /* The one accent, and the tokens derived from it */
+    --color-accent:          #00E284;   /* rgb(0, 226, 132) */
+    --color-accent-hover:    #33E89D;
+    --color-accent-pressed:  #00C673;
+    --color-accent-subtle:   rgba(0, 226, 132, 0.14);
+    --color-on-accent:       #03130B;
+    --color-focus-ring:      var(--color-accent);
+
+    /* Status */
+    --color-danger:          #FF6B6B;
+    --color-danger-subtle:   rgba(255, 107, 107, 0.12);
+    --color-warning:         #F5B942;
+    --color-warning-subtle:  rgba(245, 185, 66, 0.12);
+
+    /* Data colours (BMI scale only, never used for controls) */
+    --color-data-under:      #7EB8F7;
+    --color-data-healthy:    var(--color-accent);
+    --color-data-over:       var(--color-warning);
+    --color-data-obese:      var(--color-danger);
+
+    /* Interaction state layers: laid over a control and faded with opacity */
+    --state-hover:           rgba(255, 255, 255, 0.06);
+    --state-pressed:         rgba(255, 255, 255, 0.10);
+    --state-hover-on-accent:   rgba(255, 255, 255, 0.20);   /* lands on --color-accent-hover */
+    --state-pressed-on-accent: rgba(0, 0, 0, 0.12);         /* lands on --color-accent-pressed */
+    --color-scrim:           rgba(0, 0, 0, 0.64);
+
+    /* Type */
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --text-xs:   0.75rem;    /* 12px: tags, uppercase labels */
+    --text-sm:   0.875rem;   /* 14px: helper text, notes, secondary */
+    --text-md:   1rem;       /* 16px: body, inputs */
+    --text-lg:   1.25rem;    /* 20px: keys, value inputs */
+    --text-xl:   1.5rem;     /* 24px: page title */
+    --text-2xl:  2rem;       /* 32px */
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    /* Spacing: 4/8 rhythm */
+    --space-xs:  4px;
+    --space-sm:  8px;
+    --space-ms:  12px;
+    --space-md:  16px;
+    --space-lg:  24px;
+    --space-xl:  32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    /* Radius */
+    --radius-sm:   8px;
+    --radius-md:   12px;    /* fields */
+    --radius-key:  14px;    /* keys */
+    --radius-lg:   20px;    /* panels, sheets */
+    --radius-card: 24px;
+    --radius-full: 999px;
+
+    /* Elevation (one scale) */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.50);
+    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.60);
+    --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);   /* faint top edge on keys */
+
+    /* Motion: enter eases out, exit is faster and eases in */
+    --dur-press:  120ms;
+    --dur-key:    150ms;
+    --dur-state:  180ms;
+    --dur-drawer-in:  240ms;
+    --dur-drawer-out: 180ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in:  cubic-bezier(0.4, 0, 1, 1);
+
+    /* Layout */
+    --sidebar-w: 248px;
+    --history-w: 320px;
+    --card-w:    460px;
+    --topbar-h:  56px;
+    --control-h: 48px;
+    --target-min: 44px;
+
+    /* Display sizes, picked by the scripts with data-size on #result */
+    --display-xl: min(3.75rem, 15cqi);
+    --display-l:  min(3rem, 12cqi);
+    --display-m:  min(2.25rem, 9cqi);
+    --display-s:  min(1.75rem, 7cqi);
+}

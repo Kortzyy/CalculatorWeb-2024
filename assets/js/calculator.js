@@ -26,6 +26,8 @@ document.querySelector(".buttons").addEventListener("click", (e) => {
 
 /* ── Keyboard Support ── */
 document.addEventListener("keydown", (e) => {
+    // Leave the key to an open drawer, a text field, or a focused button that uses it itself (menu.js)
+    if (!AppShell.acceptsKey(e)) return;
     if (e.key >= "0" && e.key <= "9") { addNumber(e.key); updateDisplay(); return; }
     if (e.key === ".")                 { addNumber(".");   updateDisplay(); return; }
     if (["+", "-", "*", "/", "%"].includes(e.key)) { addOperator(e.key); updateDisplay(); return; }
@@ -104,9 +106,9 @@ function updateDisplay() {
     const expr = operation.join("");
     operationEl.textContent = expr;
 
-    // Shrink font if result is long
+    // Step the result down a size when it is long (the sizes are in calculator.css)
     const len = resultEl.textContent.length;
-    resultEl.style.fontSize = len > 12 ? "1.4rem" : len > 9 ? "1.8rem" : "2.2rem";
+    resultEl.dataset.size = len > 18 ? "s" : len > 13 ? "m" : len > 10 ? "l" : "xl";
 }
 
 /* ── Calculation ── */
@@ -131,7 +133,7 @@ function calculate() {
         const formatted = parseFloat(result.toFixed(10)).toString();
 
         // Push to history (history.js exposes addToHistory)
-        addToHistory(operation.join(" "), formatted);
+        addToHistory(operation.join(""), formatted);
 
         resultEl.textContent = formatted;
         operation = [];

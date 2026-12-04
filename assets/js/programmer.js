@@ -78,8 +78,9 @@ function render() {
     operationEl.textContent = tokens.map(show).join(" ");
     resultEl.textContent = hasError ? "Error" : lastIsNum() ? tokens.at(-1).toUpperCase() : fmt(v);
 
+    // Step the result down a size when it is long (the sizes are in calculator.css)
     const len = resultEl.textContent.length;
-    resultEl.style.fontSize = len > 32 ? "1rem" : len > 16 ? "1.4rem" : len > 10 ? "1.8rem" : "2.2rem";
+    resultEl.dataset.size = len > 18 ? "s" : len > 13 ? "m" : len > 10 ? "l" : "xl";
 
     for (const b in RADIX) {
         const s = fmt(v, b);
@@ -118,32 +119,60 @@ $(".mode-bar").addEventListener("click", (e) => {
     if (b) base = b;
     if (w) width = Number(w);
 
-    btn.parentElement.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === btn));
+    btn.parentElement.querySelectorAll("button").forEach((x) => {
+        x.classList.toggle("active", x === btn);
+        x.setAttribute("aria-pressed", String(x === btn));
+    });
 
     lastValue = wrap(lastValue);
     tokens = tokens.map((t) => (isOp(t) ? t : fmt(wrap(parse(t, prev)))));
     render();
 });
 
+/* Copy buttons are icons: the result shows as a class (check or alert icon) and a spoken message */
+const copyStatus = $("#copyStatus");
+const copyTimers = new Map();
+
 $(".readouts").addEventListener("click", async (e) => {
     const btn = e.target.closest(".copy-btn");
     if (!btn) return;
+    const baseName = btn.closest(".readout").dataset.base;
     const text = $(`#${btn.dataset.copy}`).textContent.replace(/\s/g, "");
+    let ok = true;
     try {
         await navigator.clipboard.writeText(text);
-        btn.textContent = "Copied";
     } catch {
-        btn.textContent = "Failed";
+        ok = false;
     }
-    setTimeout(() => (btn.textContent = "Copy"), 1000);
+    btn.classList.toggle("is-copied", ok);
+    btn.classList.toggle("is-failed", !ok);
+    copyStatus.textContent = ok ? `${baseName} value copied` : `Couldn't copy the ${baseName} value`;
+    clearTimeout(copyTimers.get(btn));
+    copyTimers.set(btn, setTimeout(() => btn.classList.remove("is-copied", "is-failed"), 1200));
 });
 
-/* Small screens: history is an overlay, so close it when tapping outside */
-document.addEventListener("click", (e) => {
-    if (!matchMedia("(max-width: 1100px)").matches) return;
-    if (!historyPanel.contains(e.target) && !e.target.closest(".history-toggle")) {
-        historyPanel.classList.remove("active");
-    }
+/* ── Keyboard: 0–9 and A–F, operators, Enter, Backspace, Esc ── */
+const KEY_OPS = { "+": "+", "-": "-", "*": "*", "/": "/", "&": "&", "|": "|", "^": "^", "<": "<<", ">": ">>" };
+
+document.addEventListener("keydown", (e) => {
+    // Leave the key to an open drawer, a text field, or a focused button that uses it itself (menu.js)
+    if (!AppShell.acceptsKey(e)) return;
+
+    const k = e.key;
+    let selector = null;
+    if (/^[0-9a-f]$/i.test(k))           selector = `[data-num="${k.toUpperCase()}"]`;
+    else if (KEY_OPS[k])                 selector = `[data-op="${KEY_OPS[k]}"]`;
+    else if (k === "Enter" || k === "=") selector = '[data-action="equal"]';
+    else if (k === "Backspace")          selector = '[data-action="delete"]';
+    else if (k === "Escape")             selector = '[data-action="clear"]';
+    else if (k === "~")                  selector = '[data-action="not"]';
+    if (!selector) return;
+
+    // Press the matching key, so digits the current base can't use stay disabled
+    const btn = document.querySelector(`.keypad ${selector}`);
+    if (!btn) return;
+    e.preventDefault();
+    btn.click();
 });
 
 render();

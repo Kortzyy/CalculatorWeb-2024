@@ -93,7 +93,7 @@ function setResult(text, pending) {
     resultEl.textContent = text;
     resultEl.classList.toggle("is-pending", pending);
     const len = text.length;
-    resultEl.style.fontSize = len > 22 ? "1.2rem" : len > 16 ? "1.5rem" : len > 12 ? "1.8rem" : "2.2rem";
+    resultEl.dataset.size = len > 18 ? "s" : len > 13 ? "m" : len > 10 ? "l" : "xl";
 }
 
 function render() {
@@ -104,6 +104,9 @@ function render() {
     tempMsg.textContent = temp.error ?? temp.hint ?? "";
     tempMsg.classList.toggle("is-error", Boolean(temp.error));
     tempInput.setAttribute("aria-invalid", String(Boolean(temp.error)));
+
+    // Unit after the number in the box
+    $("#tempUnit").textContent = UNITS[fromUnit].symbol;
 
     // Converted temperature
     if (valid) {
@@ -146,14 +149,6 @@ $("#swapBtn").addEventListener("click", () => {
     $(`input[name="fromUnit"][value="${fromUnit}"]`).checked = true;
     $(`input[name="toUnit"][value="${toUnit}"]`).checked = true;
     render();
-});
-
-/* Small screens: history is an overlay, so close it when tapping outside */
-document.addEventListener("click", (e) => {
-    if (!matchMedia("(max-width: 1100px)").matches) return;
-    if (!historyPanel.contains(e.target) && !e.target.closest(".history-toggle")) {
-        historyPanel.classList.remove("active");
-    }
 });
 
 /* ── Start ── */
