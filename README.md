@@ -15,7 +15,7 @@ A multi-mode calculator web app built with plain HTML, CSS, and JavaScript. No f
 - **History panel**: tracks recent calculations per session; select an entry to copy its result
 - **One app shell on every page**: a sidebar on desktop, a menu drawer and a History sheet on phones and tablets
 - **Keyboard support**: type numbers and operators directly (see below)
-- Responsive from 375 px phones (portrait and landscape) to 1440 px desktops, dark theme, accessible (labelled controls, live regions, visible focus, reduced-motion support)
+- Fits one screen without scrolling, from small phones (portrait and landscape) to wide desktops; dark glass theme; accessible (labelled controls, live regions, visible focus, reduced-motion support)
 
 ## Keyboard
 
@@ -25,12 +25,16 @@ A multi-mode calculator web app built with plain HTML, CSS, and JavaScript. No f
 | `+` `-` `*` `/` `%` | Operators (`&` `\|` `^` `<` `>` `~` for bitwise operators on the Programmer page) |
 | `Enter` or `=` | Evaluate |
 | `Backspace` | Delete the last character |
-| `Esc` | Close the open menu or History first; otherwise clear the calculator |
+| `Esc` | Close the open menu, History or Details first; otherwise clear the calculator |
 | `Tab` | Move between controls. A focused key's own `Enter` or `Space` presses that key. |
 
 ## Design
 
-The look and the rules behind it (color tokens, type scale, spacing, motion, component specs) are in [`design-system/calculatorweb/MASTER.md`](design-system/calculatorweb/MASTER.md). The tokens live in `assets/css/base.css`. Fonts are Inter and JetBrains Mono, self-hosted so every page works offline; icons are from [Lucide](https://lucide.dev/).
+A "Neo-Tactile" look: one frosted glass card on a dark backdrop, a dark inset screen and light pill keys that press in. Blue marks what is active (the = key, selected units and modes); cyan is the glow, the focus ring and the loading ring.
+
+Every page fits on one screen without scrolling. On short screens (phones under 640px tall, or on their side, and short laptop windows) the keys shrink down to 34px instead. The value in every unit, the rate details and the BMI ranges open in a Details sheet from the card.
+
+The full rules (color tokens, type scale, spacing, layout, motion, component specs) are in [`design-system/calculatorweb/MASTER.md`](design-system/calculatorweb/MASTER.md). The tokens live in `assets/css/base.css`. Fonts are Inter and JetBrains Mono, self-hosted so every page works offline; icons are from [Lucide](https://lucide.dev/).
 
 ## File Structure
 
