@@ -38,3 +38,12 @@ body.programmer {
     overflow-x: hidden;
     overflow-y: auto;
 }
+
+/* ── Currency page: taller layout scrolls instead of being clipped ── */
+body.currency {
+    height: auto;
+    min-height: 100vh;
+    padding: 16px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}

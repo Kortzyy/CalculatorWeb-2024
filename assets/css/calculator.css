@@ -185,3 +185,115 @@ button:active {
 .sci:hover  { background: #2a2a2a; }
 #degRadBtn       { background: #1e1e1e; color: var(--muted); font-size: 0.78rem; font-weight: bold; letter-spacing: 0.04em; }
 #degRadBtn:hover { background: #2a2a2a; color: var(--text); }
+
+/* =============================================
+   Currency mode — LAYOUT  (page: <body class="currency">)
+   ============================================= */
+
+.currency .calculator { width: min(420px, calc(100vw - 16px)); }
+.currency [hidden]    { display: none !important; }
+
+/* 1. Title + converted amount */
+.cc-title { margin: 0; padding-left: 38px; font-size: 1.17rem; }
+.cc-intro { margin: 10px 0 12px; font-size: 0.85rem; line-height: 1.4; }
+.currency .display { margin-bottom: 14px; }
+.currency .result  { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; min-height: 2.64rem; }
+
+/* 2. Amount, then [From | swap | To] */
+.cc-form  { display: grid; gap: 6px; margin-bottom: 8px; }
+.cc-label { font-size: 0.78rem; letter-spacing: 0.04em; }
+.cc-input { width: 100%; height: 46px; padding: 0 12px; border-radius: 10px; font-size: 1.1rem; }
+.cc-msg   { min-height: 1.1em; margin: 0; font-size: 0.78rem; }
+
+.cc-pair    { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: end; gap: 8px; }
+.cc-field   { display: grid; gap: 6px; min-width: 0; }
+.cc-trigger { height: 56px; min-width: 0; padding: 6px 12px; display: grid; align-content: center; text-align: left; border-radius: 10px; }
+.cc-code    { font-size: 1.1rem; }
+.cc-name    { font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-swap    { width: 44px; height: 44px; padding: 0; margin-bottom: 6px; border-radius: 50%; font-size: 1.2rem; }
+
+/* Dropdown: opens under both pickers, full row width */
+.cc-popup   { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 10; padding: 8px; border-radius: 12px; }
+.cc-search  { height: 40px; font-size: 0.95rem; }
+.cc-options { position: relative; max-height: 260px; margin: 6px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.cc-option  { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 8px; padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; }
+.cc-opt-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-group   { padding: 10px 10px 4px; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.cc-empty   { padding: 12px 10px; font-size: 0.85rem; }
+
+/* 3. Status line: loading / error / saved rate */
+.cc-status      { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 0.82rem; line-height: 1.35; }
+.cc-status-text { flex: 1; }
+.cc-retry       { flex: none; height: 30px; padding: 0 12px; border-radius: 8px; font-size: 0.8rem; }
+
+/* 4. Rate details */
+.cc-info     { display: grid; gap: 6px; margin: 0 0 8px; padding: 12px 14px; border-radius: 12px; font-size: 0.85rem; }
+.cc-info div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 8px; }
+.cc-info dd  { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.cc-note     { margin: 0 0 12px; font-size: 0.72rem; line-height: 1.4; }
+
+/* 5. Refresh */
+.cc-refresh { width: 100%; height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem; }
+
+/* Narrow phones: stack From / swap / To */
+@media (max-width: 359px) {
+    .cc-title { font-size: 1rem; }
+    .cc-pair  { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+    .cc-swap  { justify-self: center; margin: 0; transform: rotate(90deg); }
+    .cc-swap:active { transform: rotate(90deg) scale(0.95); }
+}
+
+/* =============================================
+   Currency mode — VISUAL
+   ============================================= */
+
+.cc-title, .cc-code, .cc-opt-code { color: var(--text); font-weight: bold; }
+.cc-intro, .cc-label, .cc-name, .cc-msg, .cc-note, .cc-group, .cc-empty, .cc-info dt { color: var(--muted); }
+.cc-label { font-weight: bold; }
+
+.cc-input       { border: 2px solid transparent; background: #1e1e1e; color: var(--text); outline: none; }
+.cc-input:focus { border-color: var(--accent); background: #1a2e25; }
+.cc-input[aria-invalid="true"] { border-color: #ff5c5c; }
+.cc-msg.is-error { color: #ff5c5c; }
+
+.cc-trigger        { border: 2px solid transparent; background: #1e1e1e; }
+.cc-trigger:hover  { background: #2a2a2a; }
+.cc-trigger:active { transform: none; }
+.cc-trigger[aria-expanded="true"] { border-color: var(--accent); background: #1a2e25; }
+.cc-trigger:disabled { cursor: progress; opacity: 0.7; }
+
+.cc-swap       { background: #1e1e1e; color: var(--accent); font-weight: bold; }
+.cc-swap:hover { background: #2a2a2a; }
+
+.cc-popup  { background: var(--history-bg); border: 1px solid #2a2a2a; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6); }
+.cc-option { color: var(--text); }
+.cc-option.is-active { background: #2a2a2a; }
+.cc-option[aria-selected="true"] .cc-opt-code { color: var(--accent); }
+.cc-opt-name { color: #cfcfcf; }
+
+.cc-status.is-loading { color: var(--muted); }
+.cc-status.is-error   { color: #ff5c5c; }
+.cc-status.is-warning { color: #f5b942; }
+.cc-status:not(.is-loading) .cc-spinner { display: none; }
+.cc-retry       { background: #2a2a2a; color: var(--text); font-weight: bold; }
+.cc-retry:hover { background: #3a3a3a; }
+
+.cc-info    { background: #1a1a1a; }
+.cc-info dd { color: var(--text); }
+.cc-info a  { color: var(--accent); }
+.cc-info.is-saved #rateText,
+.cc-info.is-saved #dateText { color: #f5b942; }
+
+.currency .result.is-pending { color: var(--muted); }
+
+.cc-refresh          { background: #1e1e1e; color: var(--accent); font-weight: bold; }
+.cc-refresh:hover    { background: #2a2a2a; }
+.cc-refresh:disabled { cursor: progress; color: var(--muted); }
+.cc-refresh .cc-spinner { display: none; }
+.cc-refresh[aria-busy="true"] .cc-spinner { display: inline-block; }
+
+.currency button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.cc-spinner { width: 14px; height: 14px; flex: none; border: 2px solid rgba(0, 226, 132, 0.25); border-top-color: var(--accent); border-radius: 50%; animation: cc-spin 0.8s linear infinite; }
+@keyframes cc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cc-spinner { animation-duration: 2.4s; } }
